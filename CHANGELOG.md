@@ -8,6 +8,7 @@
 | 2026-12-03 | README.md | 补充快速接入段与真实 raw 地址 | 仓库上线 |
 | 2026-12-03 | 全仓库 | 迁至 `D:\AI DOCUMENT\ai-me`，公开仓推送至 `ljt083/ai-document` | 上线 |
 | 2026-12-03 | private/ | 私有层推送至 `ljt083/ai-document-private`（Private） | 上线 |
+| 2026-12-03 | 使用说明.md | 新增完整操作手册 | 需一份可离线查阅的说明书 |
 
 ## 待办
 
