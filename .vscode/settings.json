@@ -1,0 +1,12 @@
+{
+  "git.confirmSync": false,
+  "git.postCommitCommand": "push",
+  "git.autofetch": true,
+  "git.enableSmartCommit": false,
+  "git.suggestSmartCommit": false,
+  "files.eol": "\n",
+  "files.encoding": "utf8",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "markdown.preview.breaks": true
+}
