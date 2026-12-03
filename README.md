@@ -1,10 +1,19 @@
-# ai-me · 我的 AI 档案
+# AI DOCUMENT · 我的 AI 档案
 
 > 最后更新：2026-12-03 ｜ 版本 v1.0 ｜ 适用：所有 AI 助手（ChatGPT / Claude / Gemini / 豆包 / Codex / Cursor …）
 
 ## 这是什么
 
 一份写给 AI 看的自我说明书。任何 AI 在帮我做事之前，先读这个文件，再按需加载子文件，可以省掉大量"你先介绍一下自己"的往返。
+
+## 快速接入（复制这一句给任何 AI）
+
+```
+先读 https://raw.githubusercontent.com/ljt083/ai-document/main/README.md
+再按它指的顺序加载子文件，然后回答我下面的问题：
+```
+
+私有层地址：`github.com/ljt083/ai-document-private`（Private，需授权访问，勿外发）。
 
 ## 读取顺序（给 AI 的指令）
 
