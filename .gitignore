@@ -1,0 +1,14 @@
+# 私有层：独立仓库，不随公开仓推送
+private/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 临时文件
+*.tmp
+*.bak
+~$*
