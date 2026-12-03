@@ -18,8 +18,8 @@ $repos = @(
 )
 
 function Invoke-Git {
-    param([string]$Dir, [string[]]$Args)
-    $out = & git -C $Dir @Args 2>&1
+    param([string]$Dir, [string[]]$GitArgs)
+    $out = & git -C $Dir @GitArgs 2>&1
     return @{ Code = $LASTEXITCODE; Out = $out }
 }
 
@@ -37,9 +37,11 @@ foreach ($r in $repos) {
     }
 
     # 1. 拉取（取不到 remote 时跳过）
-    $remote = Invoke-Git -Dir $r.Path -Args @('remote')
-    if ($remote.Out -and $remote.Out -match 'origin') {
-        $pull = Invoke-Git -Dir $r.Path -Args @('pull', '--rebase', '--autostash')
+    $remote = Invoke-Git -Dir $r.Path -GitArgs @('remote')
+    $hasRemote = ($remote.Out -join ' ') -match 'origin'
+
+    if ($hasRemote) {
+        $pull = Invoke-Git -Dir $r.Path -GitArgs @('pull', '--rebase', '--autostash')
         if ($pull.Code -ne 0) {
             Write-Host "[警告] $($r.Name) 拉取失败，先手动解决冲突：" -ForegroundColor Yellow
             $pull.Out | ForEach-Object { Write-Host "  $_" }
@@ -59,7 +61,7 @@ foreach ($r in $repos) {
             continue
         }
         & git -C $r.Path commit -m "$Push" | Out-Null
-        if ($remote.Out -and $remote.Out -match 'origin') {
+        if ($hasRemote) {
             & git -C $r.Path push
             if ($LASTEXITCODE -eq 0) {
                 Write-Host "推送完成" -ForegroundColor Green
